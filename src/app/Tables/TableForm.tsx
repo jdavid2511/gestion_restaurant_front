@@ -164,7 +164,7 @@ export default function TableForm({initialData, onClose, onRecharge, id}: {
                         {/* Reservada */}
                         <div
                             className="flex items-center space-x-2 p-3 rounded-lg border hover:bg-slate-50 cursor-pointer">
-                            <RadioGroupItem value="RESRVADA" id="reservada"/>
+                            <RadioGroupItem value="RESERVADO" id="reservada"/>
                             <Label htmlFor="reservada" className="flex-1 cursor-pointer">
                 <span className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-blue-500"></span>

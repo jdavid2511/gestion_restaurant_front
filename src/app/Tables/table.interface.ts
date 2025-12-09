@@ -13,5 +13,4 @@ export interface TableResponse {
     capacity: string;
     status: StatusTable;
     isTableVip: boolean;
-
 }

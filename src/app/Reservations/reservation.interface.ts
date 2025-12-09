@@ -1,21 +1,10 @@
-type ReservationStatus = 'PENDING' | 'CONFIRMED'| 'CANCELLED' | 'COMPLETED';
+import type {CustomerResponse} from "@/app/Customers/customer.interface.ts";
 
-type RangeLevel =  'BRONZE' | 'SILVER' | 'GOLD';
+type ReservationStatus = 'PENDIENTE' | 'CONFIRMADA'| 'CANCELADA' | 'COMPLETADA';
 
-
-export interface Customer {
-    id?: number
-    name: string
-    phone: string
-    email?: string
-    isVip: boolean
-    loyaltyLevel?: RangeLevel
-    loyaltyPoints?: number
-}
-
-export interface Reservation {
-    id?: number
-    customer: Customer
+export interface ReservationResponse {
+    id: string
+    customerDTO: CustomerResponse
     tableId: number
     reservationDate: string
     numberOfPeople: number
@@ -23,4 +12,12 @@ export interface Reservation {
     status: ReservationStatus
     createdAt?: string
     confirmedAt?: string
+}
+
+export interface ReservationData {
+    customerDTO: CustomerResponse
+    tableId: number
+    reservationDate: string
+    numberOfPeople: number
+    durationHours: number
 }

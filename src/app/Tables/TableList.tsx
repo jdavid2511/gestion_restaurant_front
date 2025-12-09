@@ -14,8 +14,8 @@ export function TableList() {
     const [tables, setTables] = useState<TableResponse[]>([]);
     const [open, setOpen] = useState<boolean>(false)
     const [loading, setLoading] = useState(false);
-    const [recharge, setRecharge] = useState(false)
-    const [dataEdit, setDataEdit] = useState<TableResponse>({})
+    const [recharge, setRecharge] = useState(false);
+    const [dataEdit, setDataEdit] = useState<TableResponse | any>({})
 
 
     useEffect(() => {
@@ -35,7 +35,6 @@ export function TableList() {
             setLoading(true)
             const data = await TableService.getTables();
             setTables(data)
-            console.log(data)
             setLoading(false)
         } catch (e) {
             showToast("Hubo un problema al completar la solicitud", "Reintenta más tarde", 4000, "warning")
@@ -47,17 +46,22 @@ export function TableList() {
         const variants: Record<string, "default" | "secondary" | "destructive"> = {
             DISPONIBLE: "default",
             FUERA_DE_SERVICIO: "destructive",
-            RESERVADA: "secondary",
+            RESERVADO: "secondary",
         }
 
         const labels: Record<string, string> = {
             DISPONIBLE: "Disponible",
             FUERA_DE_SERVICIO: "Fuera de servicio",
-            RESERVADA: "Reservada",
+            RESERVADO: "Reservada",
         }
 
         return <Badge variant={variants[status] || "default"}>{labels[status]}</Badge>
     }
+
+    const handleOpenCreate = () => {
+        setDataEdit(null);   // clave
+        setOpen(true);
+    };
 
     const handleEdit = (table: TableResponse) => {
         setOpen(true)
@@ -78,7 +82,7 @@ export function TableList() {
                         <h1 className="text-4xl font-bold text-slate-900 dark:text-white mb-2">Mesas</h1>
                         <p className="text-slate-600 dark:text-slate-400">Administra tus mesas y reservaciones</p>
                     </div>
-                    <Button className="bg-[#005f6b]" onClick={() => setOpen(true)}><Plus className="w-3 h-3"/> Registrar
+                    <Button className="bg-[#005f6b]" onClick={() => handleOpenCreate()}><Plus className="w-3 h-3"/> Registrar
                         Mesa
                     </Button>
                 </div>
@@ -88,11 +92,11 @@ export function TableList() {
                             <thead
                                 className="bg-gradient-to-r from-[#008893] to-[#006b76] dark:from-[#007a85] dark:to-[#005f6b]">
                             <tr>
-                                <th className="px-6 py-4 text-left text-sm font-semibold text-white">Número</th>
-                                <th className="px-6 py-4 text-left text-sm font-semibold text-white">Capacidad</th>
-                                <th className="px-6 py-4 text-left text-sm font-semibold text-white">Estado</th>
-                                <th className="px-6 py-4 text-left text-sm font-semibold text-white">VIP</th>
-                                <th className="px-6 py-4 text-left text-sm font-semibold text-white">Acciones</th>
+                                <th className="px-6 py-4 text-center text-sm font-semibold text-white">Número</th>
+                                <th className="px-6 py-4 text-center text-sm font-semibold text-white">Capacidad</th>
+                                <th className="px-6 py-4 text-center text-sm font-semibold text-white">Estado</th>
+                                <th className="px-6 py-4 text-center text-sm font-semibold text-white">VIP</th>
+                                <th className="px-6 py-4 text-center text-sm font-semibold text-white">Acciones</th>
                             </tr>
                             </thead>
 
@@ -102,18 +106,18 @@ export function TableList() {
                                     key={table.id}
                                     className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors duration-150"
                                 >
-                                    <td className="px-6 py-4">
+                                    <td className="px-6 py-4 text-center">
                                         <span
                                             className="text-sm font-semibold text-slate-900 dark:text-white">#{table.tableNumber}</span>
                                     </td>
-                                    <td className="px-6 py-4">
-                      <span
-                          className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#008893]/10 dark:bg-[#008893]/20 text-[#008893] dark:text-[#00b8cc] text-sm font-medium">
-                        {table.capacity}
-                      </span>
+                                    <td className="px-6 py-4 text-center">
+                                      <span
+                                          className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#008893]/10 dark:bg-[#008893]/20 text-[#008893] dark:text-[#00b8cc] text-sm font-medium">
+                                        {table.capacity}
+                                      </span>
                                     </td>
-                                    <td className="px-6 py-4">{getStatusBadge(table.status)}</td>
-                                    <td className="px-6 py-4">
+                                    <td className="px-6 py-4 text-center">{getStatusBadge(table.status)}</td>
+                                    <td className="px-6 py-4 text-center">
                                         {table.isTableVip ? (
                                             <div className="flex items-center gap-2">
                                                 <Crown className="w-4 h-4 text-amber-500"/>
@@ -124,7 +128,7 @@ export function TableList() {
                                             <span className="text-sm text-slate-400 dark:text-slate-500">—</span>
                                         )}
                                     </td>
-                                    <td className="px-6 py-4">
+                                    <td className="px-6 py-4 flex gap-2 justify-center">
                                         <div className="flex items-center gap-2">
                                             <Button
                                                 onClick={() => handleEdit(table)}
@@ -171,7 +175,7 @@ export function TableList() {
                 </Card>
             </div>
             <Modal open={open} onOpenChange={setOpen}>
-                <TableForm id={dataEdit.id} initialData={dataEdit} onClose={() => setOpen(false)}
+                <TableForm id={dataEdit?.id} initialData={dataEdit ?? undefined} onClose={() => setOpen(false)}
                            onRecharge={() => setRecharge(true)}/>
             </Modal>
         </div>

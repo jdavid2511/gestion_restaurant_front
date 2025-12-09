@@ -28,10 +28,21 @@ export default function Layout () {
         <div className="aside-body">
             <NavLink
                 to="/tables"
-                className={({ isActive }) => `module ${isActive ? "module-active" : ""}`}
-            >
+                className={({ isActive }) => `module ${isActive ? "module-active" : ""}`}>
                 <Table className="icon w-4 h-4" />
                 <span>Mesas</span>
+            </NavLink>
+            <NavLink
+                to="/reservations"
+                className={({ isActive }) => `module ${isActive ? "module-active" : ""}`}>
+                <Table className="icon w-4 h-4" />
+                <span>Reservas</span>
+            </NavLink>
+            <NavLink
+                to="/customers"
+                className={({ isActive }) => `module ${isActive ? "module-active" : ""}`}>
+                <Table className="icon w-4 h-4" />
+                <span>Clientes</span>
             </NavLink>
 
         </div>

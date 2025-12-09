@@ -17,6 +17,10 @@ const badgeVariants = cva(
           "border-transparent bg-destructive text-white [a&]:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
         outline:
           "text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
+        confirm: "border-transparent bg-green-500 text-white hover:bg-green-600",
+        gold:   "border-yellow-500 bg-yellow-400 text-yellow-950",
+        silver: "border-gray-400 bg-gray-300 text-gray-900",
+        bronze: "border-amber-700 bg-amber-500 text-amber-50",
       },
     },
     defaultVariants: {

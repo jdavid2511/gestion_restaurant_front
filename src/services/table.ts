@@ -25,6 +25,15 @@ export const TableService = {
             throw e;
         }
     },
+    getTablesAvalibles: async (capacity: number): Promise<TableResponse[]> => {
+        try {
+            const data = await api.get("/tables/available", {
+                params:{ capacity }});
+            return data.data
+        } catch (e) {
+            throw e;
+        }
+    },
     deleteTableById: async (id: string): Promise<any> => {
         try {
             return await api.get("/tables/" + id);
